@@ -36,7 +36,7 @@ class _CashScreenState extends State<CashScreen> {
             ),
             Column(
               children: [
-                SizedBox(height: 40,),
+                SizedBox(height: 30,),
                 Row(
                   children: [
                     IconButton(onPressed: () => Navigator.pop(context), icon: Icon(Icons.arrow_back_ios_rounded, color: Colors.white70,)),
@@ -45,7 +45,7 @@ class _CashScreenState extends State<CashScreen> {
                 Column(
                   children: [
                     Image.asset("assets/img/graphic.png", width: 60,),
-                    Text("달 충전", style: TextStyle(color: Colors.white, fontSize: 20, fontFamily: "M", fontWeight: FontWeight.w800),),
+                    Text("달 충전", style: TextStyle(color: Colors.white, fontSize: 20, fontFamily: "M", fontWeight: FontWeight.w700),),
                     SizedBox(height: 20,),
                     Text("현재 보유중인 달", style: TextStyle(color: Colors.white, fontSize: 18, fontFamily: "N", fontWeight: FontWeight.w500),),
                     SizedBox(height: 5,),
@@ -61,17 +61,17 @@ class _CashScreenState extends State<CashScreen> {
                 SizedBox(height: 10,),
                 Column(
                   children: [
-                    CashTap(moon: 25, moonImg: 1, discount: "약 750원 할인", price: "5,500원", onTap: refreshCash),
+                    CashTap(moon: 25, moonImg: 1, discount: "약 750원 할인", price: "5,500원", onTap: () => refreshCash()),
                     line(),
-                    CashTap(moon: 50, moonImg: 1, discount: "약 2,600원 할인", price: "9,900원", onTap: refreshCash),
+                    CashTap(moon: 50, moonImg: 1, discount: "약 2,600원 할인", price: "9,900원", onTap: () => refreshCash()),
                     line(),
-                    CashTap(moon: 75, moonImg: 2, discount: "약 4,750원 할인", price: "14,000원", onTap: refreshCash),
+                    CashTap(moon: 75, moonImg: 2, discount: "약 4,750원 할인", price: "14,000원", onTap: () => refreshCash()),
                     line(),
-                    CashTap(moon: 100, moonImg: 2, discount: "약 8,000원 할인", price: "17,000원", onTap: refreshCash),
+                    CashTap(moon: 100, moonImg: 2, discount: "약 8,000원 할인", price: "17,000원", onTap: () => refreshCash()),
                     line(),
-                    CashTap(moon: 200, moonImg: 3, discount: "약 17,000원 할인", price: "33,000원", onTap: refreshCash),
+                    CashTap(moon: 200, moonImg: 3, discount: "약 17,000원 할인", price: "33,000원", onTap: () => refreshCash()),
                     line(),
-                    CashTap(moon: 350, moonImg: 3, discount: "약 32,500원 할인", price: "55,000원", onTap: refreshCash),
+                    CashTap(moon: 350, moonImg: 3, discount: "약 32,000원 할인", price: "55,000원", onTap: () => refreshCash()),
                   ],
                 )
               ],
@@ -87,7 +87,7 @@ class _CashScreenState extends State<CashScreen> {
       children: [
         SizedBox(height: 7,),
         Container(
-          width: 350,
+          width: 340,
           height: 1,
           color: Colors.white24,
         ),

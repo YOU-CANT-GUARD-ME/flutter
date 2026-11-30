@@ -1,18 +1,16 @@
-import 'dart:math';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class BirthDatePickerDialog extends StatefulWidget {
-  final DateTime? initalDate;
-  const BirthDatePickerDialog({super.key, required this.initalDate});
+  final DateTime? initialDate;
+  const BirthDatePickerDialog({super.key, required this.initialDate});
 
   @override
   State<BirthDatePickerDialog> createState() => _BirthDatePickerDialogState();
 }
 
 class _BirthDatePickerDialogState extends State<BirthDatePickerDialog> {
-  final startYear = 1950;
+  final int startYear = 1950;
   final DateTime now = DateTime.now().toUtc().add(Duration(hours: 9));
 
   late int year, month, day;
@@ -21,7 +19,7 @@ class _BirthDatePickerDialogState extends State<BirthDatePickerDialog> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    final init = widget.initalDate ?? DateTime(2025, 4, 1);
+    final init = widget.initialDate ?? DateTime(2025, 4, 1);
     year = init.year;
     month = init.month;
     day = init.day;
@@ -42,7 +40,7 @@ class _BirthDatePickerDialogState extends State<BirthDatePickerDialog> {
           gradient: LinearGradient(
             begin: AlignmentGeometry.topLeft,
             end: AlignmentGeometry.bottomRight,
-            colors: [Color(0xff340b57), Color(0xff1D0630)]
+            colors: [Color(0xff340B57), Color(0xff1D0630)]
           )
         ),
         child: Padding(
@@ -77,11 +75,11 @@ class _BirthDatePickerDialogState extends State<BirthDatePickerDialog> {
                   ),
                   SizedBox(width: 20,),
                   InkWell(
-                    onTap:isValid ? () => Navigator.pop(context, DateTime(year, month, day)) : null,
-                    child: Text("선택", style: TextStyle(color: isValid ? Colors.white : Colors.grey, fontSize: 17,),),
-                  )
+                    onTap: isValid ? () => Navigator.pop(context, DateTime(year, month, day)) : null,
+                    child: Text("선택", style: TextStyle(color: isValid ? Colors.white : Colors.grey, fontSize: 17, fontFamily: "N", fontWeight: FontWeight.w500),),
+                  ),
                 ],
-              ),
+              )
             ],
           ),
         ),
@@ -92,12 +90,13 @@ class _BirthDatePickerDialogState extends State<BirthDatePickerDialog> {
   Widget wheel(int from, int to, int selected, bool looping, void Function(int) onChanged) {
     return CupertinoPicker(
       scrollController: FixedExtentScrollController(initialItem: selected - from),
-      looping: looping,
       itemExtent: 77,
       diameterRatio: 100,
       squeeze: 1.0,
       selectionOverlay: Container(),
-      onSelectedItemChanged: (i) => setState(() => onChanged(from + i)),
+      onSelectedItemChanged: (i) => setState(() {
+        onChanged(from + i);
+      }),
       children: [
         for(int n = from; n <= to; n++)
           Column(

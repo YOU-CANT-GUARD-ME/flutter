@@ -16,7 +16,7 @@ class CashTap extends StatefulWidget {
 
 class _CashTapState extends State<CashTap> {
 
-  Future<void> cashPlus(int moon) async{
+  Future<void> cashPlus(int moon) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     AppController.cash = AppController.cash + moon;
     await prefs.setInt("cash", AppController.cash);
@@ -28,7 +28,7 @@ class _CashTapState extends State<CashTap> {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () async{
+      onTap: () async {
         await cashPlus(widget.moon);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text("달 ${widget.moon}개가 충전되었습니다!"), duration: Duration(seconds: 1),)
@@ -36,7 +36,7 @@ class _CashTapState extends State<CashTap> {
         widget.onTap();
       },
       child: SizedBox(
-        width: 350,
+        height: 350,
         child: Row(
           children: [
             if(widget.moonImg == 1)
@@ -44,24 +44,23 @@ class _CashTapState extends State<CashTap> {
             if(widget.moonImg == 2)
               Stack(
                 children: [
-                  Positioned(right: 0, child: Image.asset("assets/img/moon.png", width: 30,)),
+                  Positioned(right: 0, child: Image.asset("assets/img/moon.png", width: 30,),),
                   Image.asset("assets/img/moon.png", width: 45,),
                 ],
               ),
             if(widget.moonImg == 3)
               Stack(
                 children: [
-                  Positioned(right: 0, child: Image.asset("assets/img/moon.png", width: 30,)),
+                  Positioned(right: 0, child: Image.asset("assets/img/moon.png", width: 30,),),
                   Image.asset("assets/img/moon.png", width: 45,),
-                  Positioned(right: 0, bottom: 2, child: Image.asset("assets/img/moon.png", width: 15,))
+                  Positioned(right: 0, bottom: 2, child: Image.asset("assets/img/moon.png", width: 15,),)
                 ],
               ),
             SizedBox(width: 20,),
             Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text("달 ${widget.moon}개", style: TextStyle(color: Colors.white, fontSize: 17, fontFamily: "N", fontWeight: FontWeight.w500),),
-                Text(widget.discount, style: TextStyle(color: Color(0xffFBDA37), fontSize: 13, fontFamily: "N", fontWeight: FontWeight.w500),),
+                Text(widget.discount, style: TextStyle(color: Colors.white, fontSize: 13, fontFamily: "N", fontWeight: FontWeight.w500),),
               ],
             ),
             Spacer(),
