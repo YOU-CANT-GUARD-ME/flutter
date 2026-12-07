@@ -1,4 +1,4 @@
-import 'package:daily_tarot_app/modal/tarot_card.dart';
+import 'package:daily_tarot_app/model/tarot_card.dart';
 
 class AppController {
   static int cash = 0;

@@ -24,7 +24,6 @@ class _CashTapState extends State<CashTap> {
 
     });
   }
-
   @override
   Widget build(BuildContext context) {
     return InkWell(
@@ -36,7 +35,7 @@ class _CashTapState extends State<CashTap> {
         widget.onTap();
       },
       child: SizedBox(
-        height: 350,
+        width: 350,
         child: Row(
           children: [
             if(widget.moonImg == 1)
@@ -45,7 +44,7 @@ class _CashTapState extends State<CashTap> {
               Stack(
                 children: [
                   Positioned(right: 0, child: Image.asset("assets/img/moon.png", width: 30,),),
-                  Image.asset("assets/img/moon.png", width: 45,),
+                  Image.asset("assets/img/moon.png", width: 40,),
                 ],
               ),
             if(widget.moonImg == 3)
@@ -60,7 +59,7 @@ class _CashTapState extends State<CashTap> {
             Column(
               children: [
                 Text("달 ${widget.moon}개", style: TextStyle(color: Colors.white, fontSize: 17, fontFamily: "N", fontWeight: FontWeight.w500),),
-                Text(widget.discount, style: TextStyle(color: Colors.white, fontSize: 13, fontFamily: "N", fontWeight: FontWeight.w500),),
+                Text(widget.discount, style: TextStyle(color: Color(0xffFBDA37), fontSize: 13, fontFamily: "N", fontWeight: FontWeight.w500),),
               ],
             ),
             Spacer(),

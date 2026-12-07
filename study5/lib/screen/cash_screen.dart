@@ -14,13 +14,13 @@ class CashScreen extends StatefulWidget {
 }
 
 class _CashScreenState extends State<CashScreen> {
-
+  
   void refreshCash() {
     setState(() {
-
+      
     });
   }
-
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -46,16 +46,16 @@ class _CashScreenState extends State<CashScreen> {
                   children: [
                     Image.asset("assets/img/graphic.png", width: 60,),
                     Text("달 충전", style: TextStyle(color: Colors.white, fontSize: 20, fontFamily: "M", fontWeight: FontWeight.w700),),
-                    SizedBox(height: 20,),
-                    Text("현재 보유중인 달", style: TextStyle(color: Colors.white, fontSize: 18, fontFamily: "N", fontWeight: FontWeight.w500),),
-                    SizedBox(height: 5,),
+                    SizedBox(height: 30,),
+                    Text("현재 보유중인 달 표시 영역", style: TextStyle(color: Colors.white, fontSize: 18, fontFamily: "N", fontWeight: FontWeight.w500),),
+                    SizedBox(height: 10,),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Image.asset("assets/img/moon.png", width: 35,),
                         Text(AppController.cash.toString(), style: TextStyle(color: Colors.white, fontSize: 20, fontFamily: "N", fontWeight: FontWeight.w800),),
                       ],
-                    )
+                    ),
                   ],
                 ),
                 SizedBox(height: 10,),
@@ -71,7 +71,7 @@ class _CashScreenState extends State<CashScreen> {
                     line(),
                     CashTap(moon: 200, moonImg: 3, discount: "약 17,000원 할인", price: "33,000원", onTap: () => refreshCash()),
                     line(),
-                    CashTap(moon: 350, moonImg: 3, discount: "약 32,000원 할인", price: "55,000원", onTap: () => refreshCash()),
+                    CashTap(moon: 300, moonImg: 3, discount: "약 32,000원 할인", price: "55,00원", onTap: () => refreshCash()),
                   ],
                 )
               ],
@@ -87,11 +87,11 @@ class _CashScreenState extends State<CashScreen> {
       children: [
         SizedBox(height: 7,),
         Container(
-          width: 340,
-          height: 1,
+          width: 350,
+          height: 2,
           color: Colors.white24,
         ),
-        SizedBox(height: 7,),
+        SizedBox(height: 7,)
       ],
     );
   }

@@ -1,5 +1,4 @@
 import 'dart:math';
-import 'dart:ui_web';
 
 import 'package:daily_tarot_app/screen/home_screen.dart';
 import 'package:flutter/material.dart';
@@ -743,7 +742,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> with TickerProvider
                 },
                 child: CustomPaint(
                   size: Size(dialSize, dialSize),
-                  painter: _ClockDialPainter,
+                  painter: _ClockDialPainter(isHourMode: _isSelectingHour, selectedValue: _isSelectingHour ? _tempHour : _tempMinute),
                 ),
               ),
             ),
@@ -852,5 +851,73 @@ class _ClockDialPainter extends CustomPainter {
   _ClockDialPainter({required this.isHourMode, required this.selectedValue});
 
   @override
-  void paint
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    final radius = size.width / 2;
+    final numberRadius = radius - 24;
+
+    canvas.drawCircle(center, radius, Paint()..color=Colors.white..style=PaintingStyle.stroke..strokeWidth=1.5);
+
+    double selectedAngle;
+    if(isHourMode) {
+      selectedAngle = (selectedValue % 12) / 12 * 2 * pi;
+    } else {
+      selectedAngle = selectedValue / 60 * 2 * pi;
+    }
+
+    final handX = center.dx + (numberRadius - 18) *   sin(selectedAngle);
+    final handY = center.dy - (numberRadius - 18) * cos(selectedAngle);
+
+    canvas.drawLine(center, Offset(handX, handY), Paint()..color=Colors.white..strokeWidth = 1.5);
+    canvas.drawCircle(center, 4, Paint()..color=Colors.white);
+
+    if(isHourMode) {
+      for(int i = 1; i <= 12; i++) {
+        final angle = i / 12 * 2 * pi;
+        final x = center.dx + numberRadius * sin(angle);
+        final y = center.dy - numberRadius * cos(angle);
+        final isSelected = i == selectedValue;
+
+        if(isSelected) {
+          canvas.drawCircle(Offset(x, y), 18, Paint()..color=Colors.white..style=PaintingStyle.stroke..strokeWidth=1.5);
+        }
+
+        final tp = TextPainter(
+            text: TextSpan(
+                text: "$i",
+                style: TextStyle(color: Colors.white, fontSize: 16, fontFamily: "M", fontWeight: FontWeight.w700)
+            ),
+            textDirection: TextDirection.ltr
+        )..layout();
+        tp.paint(canvas, Offset(x - tp.width / 2, y - tp.height / 2));
+      }
+    } else {
+      for(int i = 0; i < 12; i++) {
+        final minuteVal = i * 5;
+        final angle = i / 12 * 2 * pi;
+        final x = center.dx + numberRadius * sin(angle);
+        final y = center.dy - numberRadius * cos(angle);
+        final isSelected = minuteVal == selectedValue;
+
+        if(isSelected) {
+          canvas.drawCircle(Offset(x, y), 18, Paint()..color=Colors.white..style=PaintingStyle.stroke..strokeWidth=1.5);
+        }
+
+        final tp = TextPainter(
+            text: TextSpan(
+                text: "$minuteVal".padLeft(2, "0"),
+                style: TextStyle(color: Colors.white, fontSize: 16, fontFamily: "M", fontWeight: FontWeight.w700)
+            ),
+            textDirection: TextDirection.ltr
+        )..layout();
+        tp.paint(canvas, Offset(x - tp.width / 2, y - tp.height / 2));
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _ClockDialPainter old) {
+    return old.isHourMode != isHourMode || old.selectedValue != selectedValue;
+  }
+
 }

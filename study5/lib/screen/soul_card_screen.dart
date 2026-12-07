@@ -1,10 +1,9 @@
 import 'dart:math';
 
-import 'package:daily_tarot_app/components/birth_date_picker_dialog.dart';
 import 'package:daily_tarot_app/components/bottom_action_button.dart';
 import 'package:daily_tarot_app/components/clouds.dart';
+import 'package:daily_tarot_app/components/default_background.dart';
 import 'package:daily_tarot_app/controller/app_controller.dart';
-import 'package:daily_tarot_app/screen/my_soul_card.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -16,116 +15,102 @@ class SoulCardScreen extends StatefulWidget {
 }
 
 class _SoulCardScreenState extends State<SoulCardScreen> {
-  late DateTime? selectedDate;
-
+  DateTime? selectedDate;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Stack(
-        children: [
-          Column(
-            children: [
-              Transform(transform: Matrix4.rotationX(pi), alignment: Alignment.center, child: Clouds(),),
-              Spacer(),
-              Clouds(),
-            ],
-          ),
-          Column(
-            children: [
-              SizedBox(height: 30,),
-              Row(
-                children: [
-                  IconButton(onPressed: () => Navigator.pop(context), icon: Icon(Icons.arrow_back_ios_rounded, color: Colors.white70,))
-                ],
-              ),
-              SizedBox(height: 20,),
-              Column(
-                children: [
-                  Image.asset("assets/img/graphic.png", width: 60,),
-                  Text("나의 생일로 알아보는 소울카드", style: TextStyle(color: Colors.white, fontSize: 20, fontFamily: "M", fontWeight: FontWeight.w700),),
-                  SizedBox(height: 25,),
-                  SizedBox(
-                    height: 300,
-                    child: soulCardPreview(),
-                  ),
-                  SizedBox(height: 40,),
-                  InkWell(
-                    onTap: () async {
-                      final date = await showDialog<DateTime>(context: context, builder: (context) => BirthDatePickerDialog(initalDate: selectedDate),);
-                      if(date != null) {
-                        setState(() {
-                          selectedDate = date;
-                        });
-                      }
-                    },
-                    child: Container(
-                      width: 240,
-                      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(100),
-                        border: Border.all(color: Colors.white70),
-                      ),
-                      child: Row(
-                        children: [
-                          Text(selectedDate == null ? "생년월일 선택해주세요" : "${selectedDate!.year}년 ${selectedDate!.month}월 ${selectedDate!.day}일", style: TextStyle(color: selectedDate == null ? Colors.white70 : Colors.white, fontSize: 16),),
-                          Spacer(),
-                          Icon(Icons.arrow_forward_ios_rounded, size: 17, color: selectedDate == null ? Colors.white70 : Colors.white,),
-                        ],
-                      ),
+      body: DefaultBackground(
+        child: Stack(
+          children: [
+            Column(
+              children: [
+                Transform(transform: Matrix4.rotationX(pi), alignment: Alignment.center, child: Clouds(),),
+                Spacer(),
+                Clouds(),
+              ],
+            ),
+            Column(
+              children: [
+                SizedBox(height: 30,),
+                Row(
+                  children: [
+                    IconButton(onPressed: () => Navigator.pop(context), icon: Icon(Icons.arrow_back_ios_rounded, color: Colors.white70,))
+                  ],
+                ),
+                SizedBox(height: 20,),
+                Column(
+                  children: [
+                    Image.asset("assets/img/graphic.png", width: 60,),
+                    Text("나의 생일로 알아보는 소울카드", style: TextStyle(color: Colors.white, fontSize: 19, fontFamily: "M", fontWeight: FontWeight.w700),),
+                  ],
+                ),
+                SizedBox(height: 25,),
+                SizedBox(
+                  height: 300,
+                  child: soulCardPreview(),
+                ),
+                SizedBox(height: 40,),
+                InkWell(
+                  onTap: () {
+                    
+                  },
+                  child: Container(
+                    width: 240,
+                    padding: EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(100),
+                      border: Border.all(color: Colors.white70)
+                    ),
+                    child: Row(
+                      children: [
+                        Text(selectedDate == null ? "생년월일 선택해주세요" : "${selectedDate!.year}년 ${selectedDate!.month}월 ${selectedDate!.day}일", style: TextStyle(color: selectedDate == null ? Colors.white70 : Colors.white, fontSize: 16),),
+                        Spacer(),
+                        Icon(Icons.arrow_forward_ios_rounded, size: 17, color: selectedDate == null ? Colors.white70 : Colors.white,)
+                      ],
                     ),
                   ),
-                  SizedBox(height: 20,),
-                  BottomActionButton(img: true, title: "달 10개로 소울카드 찾기", checkedIcon: false, onTap: () async{
-                    if(selectedDate == null) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text("생년월일 선택해주세요"))
-                      );
-                    } else {
-                      if(AppController.cash < 10) {
-                        return showDialog(context: context, builder: (context) {
-                          return AlertDialog(
-                            backgroundColor: Color(0xff2D1248),
-                            title: Text("달이 부족합니다"),
-                            content: Row(
-                              children: [
-                                Image.asset("assets/img/moon.png", width: 24,),
-                                Text("달 충전 화면에서 달 충전해주세요!", style: TextStyle(color: Colors.white, fontSize: 20, fontFamily: "M", fontWeight: FontWeight.w700),)
-                              ],
-                            ),
-                            actions: [
-                              TextButton(onPressed: () => Navigator.pop(context), child: Text("확인", style: TextStyle(color: Colors.white, fontSize: 16, fontFamily: "N", fontWeight: FontWeight.w600),)),
+                ),
+                SizedBox(height: 20,),
+                BottomActionButton(img: true, title: "달 10개로 소울카드 찾기", checkedIcon: false, onTap: () async {
+                  if(selectedDate == null) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text("생년월일 선택해주세요"))
+                    );
+                  } else {
+                    if(AppController.cash < 10) {
+                      return showDialog(context: context, builder: (context) {
+                        return AlertDialog(
+                          backgroundColor: Color(0xff2D1248),
+                          title: Text("달 개수가 부족합니다"),
+                          content: Row(
+                            children: [
+                              Image.asset("assets/img/moon.png", width: 24,),
+                              Text("달 충전 화면에서 달 충전해주세요!", style: TextStyle(color: Colors.white, fontSize: 20, fontFamily: "M", fontWeight: FontWeight.w700),)
                             ],
-                          );
-                        },);
-                      } else {
-                        SharedPreferences prefs = await SharedPreferences.getInstance();
-                        AppController.cash = AppController.cash - 10;
-                        await prefs.setInt("cash", AppController.cash);
-                        setState(() {
-
-                        });
-                        Navigator.pushAndRemoveUntil(context, PageRouteBuilder(pageBuilder: (context, animation, secondaryAnimation) {
-                          return MySoulCard(cardNum: cardNum(selectedDate!), birth: selectedDate!);
-                        }, transitionsBuilder: (context, animation, secondaryAnimation, child) {
-                          return FadeTransition(opacity: animation, child: child,);
-                        },), (route) => false,);
-                      }
+                          ),
+                          actions: [
+                            TextButton(onPressed: () => Navigator.pop(context), child: Text("확인", style: TextStyle(color: Colors.white, fontSize: 16, fontFamily: "N", fontWeight: FontWeight.w600),))
+                          ],
+                        );
+                      },);
+                    } else {
+                      SharedPreferences prefs = await SharedPreferences.getInstance();
+                      AppController.cash = AppController.cash - 10;
+                      await prefs.setInt("cash", AppController.cash);
+                      setState(() {
+                        
+                      });
                     }
-                  }),
-                  SizedBox(height: 14,),
-                  Text("소울카드에 사용되는 정보는 카드 조합\n 용도 외에 사용되지 않습니다", style: TextStyle(color: Colors.white38, fontSize: 11, fontFamily: "N", fontWeight: FontWeight.w500), textAlign: TextAlign.center,),
-                ],
-              )
-            ],
-          )
-        ],
+                  }
+                }),
+                SizedBox(height: 14,),
+                Text("소울카드에 사용되는 정보는\n 카드 조합 용도 외에 사용되지 않습니다.", style: TextStyle(color: Colors.white38, fontSize: 11, fontFamily: "N", fontWeight: FontWeight.w600), textAlign: TextAlign.center,),
+              ],
+            )
+          ],
+        ),
       ),
     );
-  }
-  
-  int cardNum(DateTime selectedDate) {
-    int sum = selectedDate.year + selectedDate.month + selectedDate.day;
-    return (sum - 1) % 9 + 1;
   }
   
   Widget soulCardPreview() {
