@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:daily_tarot_app/components/birth_date_picker_dialog.dart';
 import 'package:daily_tarot_app/components/bottom_action_button.dart';
 import 'package:daily_tarot_app/components/clouds.dart';
 import 'package:daily_tarot_app/components/default_background.dart';
@@ -41,7 +42,7 @@ class _SoulCardScreenState extends State<SoulCardScreen> {
                 Column(
                   children: [
                     Image.asset("assets/img/graphic.png", width: 60,),
-                    Text("나의 생일로 알아보는 소울카드", style: TextStyle(color: Colors.white, fontSize: 19, fontFamily: "M", fontWeight: FontWeight.w700),),
+                    Text("나의 생일로 알아보는 소울카드", style: TextStyle(color: Colors.white, fontSize: 20, fontFamily: "M", fontWeight: FontWeight.w700),)
                   ],
                 ),
                 SizedBox(height: 25,),
@@ -51,12 +52,17 @@ class _SoulCardScreenState extends State<SoulCardScreen> {
                 ),
                 SizedBox(height: 40,),
                 InkWell(
-                  onTap: () {
-                    
+                  onTap: () async{
+                    final date = await showDialog(context: context, builder: (context) => BirthDatePickerDialog(initialDate: selectedDate),);
+                    if(date != null) {
+                      setState(() {
+                        selectedDate = date;
+                      });
+                    }
                   },
                   child: Container(
-                    width: 240,
                     padding: EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                    width: 240,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(100),
                       border: Border.all(color: Colors.white70)
@@ -70,8 +76,8 @@ class _SoulCardScreenState extends State<SoulCardScreen> {
                     ),
                   ),
                 ),
-                SizedBox(height: 20,),
-                BottomActionButton(img: true, title: "달 10개로 소울카드 찾기", checkedIcon: false, onTap: () async {
+                SizedBox(height: 45,),
+                BottomActionButton(img: true, title: "달 10개로 소울카드 찾기", checkedIcon: false, onTap: () async{
                   if(selectedDate == null) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(content: Text("생년월일 선택해주세요"))
@@ -81,11 +87,11 @@ class _SoulCardScreenState extends State<SoulCardScreen> {
                       return showDialog(context: context, builder: (context) {
                         return AlertDialog(
                           backgroundColor: Color(0xff2D1248),
-                          title: Text("달 개수가 부족합니다"),
+                          title: Text("달 개수가 부족합니다", style: TextStyle(color: Colors.white, fontSize: 20, fontFamily: "M", fontWeight: FontWeight.w700),),
                           content: Row(
                             children: [
                               Image.asset("assets/img/moon.png", width: 24,),
-                              Text("달 충전 화면에서 달 충전해주세요!", style: TextStyle(color: Colors.white, fontSize: 20, fontFamily: "M", fontWeight: FontWeight.w700),)
+                              Text("충전 화면에서 달 충전해주세요!", style: TextStyle(color: Colors.white, fontFamily: "N", fontWeight: FontWeight.w500),)
                             ],
                           ),
                           actions: [
@@ -112,6 +118,11 @@ class _SoulCardScreenState extends State<SoulCardScreen> {
       ),
     );
   }
+
+  int cardNum(DateTime selectedDate) {
+    int sum = selectedDate.year + selectedDate.month + selectedDate.day;
+    return (sum - 1) % 9 + 1;
+  }
   
   Widget soulCardPreview() {
     return Column(
@@ -126,16 +137,16 @@ class _SoulCardScreenState extends State<SoulCardScreen> {
         whiteText("그리고 삶의 목적을 상징합니다."),
         Row(mainAxisAlignment: MainAxisAlignment.center, children: [whiteText("즉, 소울 넘버는 당신의 "), yellowText("영혼의 번호"), whiteText("이고,")],),
         whiteText("소울 카드는 그 번호가 의미하는"),
-        Row(mainAxisAlignment: MainAxisAlignment.center, children: [yellowText("영혼의 본질"), whiteText("을 보여주는 상징인 셈입니다.")],)
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [yellowText("영혼의 본질"), whiteText("을 보여주는 상징인 셈입니다.")],),
       ],
     );
   }
   
   Widget yellowText(String text) {
-    return Text(text, style: TextStyle(color: Color(0xffFBDA37), fontSize: 13, fontFamily: "N", fontWeight: FontWeight.w600),);
+    return Text(text, style: TextStyle(color: Color(0xffFBDA37), fontSize: 13, fontFamily: "N", fontWeight: FontWeight.w500),);
   }
   
   Widget whiteText(String text) {
-    return Text(text, style: TextStyle(color: Colors.white, fontSize: 13, fontFamily: "N", fontWeight: FontWeight.w600),);
+    return Text(text, style: TextStyle(color: Colors.white, fontSize: 13, fontFamily: "N", fontWeight: FontWeight.w500),);
   }
 }
