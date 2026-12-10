@@ -11,10 +11,10 @@ class BirthDatePickerDialog extends StatefulWidget {
 
 class _BirthDatePickerDialogState extends State<BirthDatePickerDialog> {
   final startYear = 1950;
-  final now = DateTime.now().toUtc().add(Duration(hours: 9));
-
+  final DateTime now = DateTime.now().toUtc().add(Duration(hours: 9));
+  
   late int year, month, day;
-
+  
   @override
   void initState() {
     // TODO: implement initState
@@ -24,12 +24,12 @@ class _BirthDatePickerDialogState extends State<BirthDatePickerDialog> {
     month = init.month;
     day = init.day;
   }
-
+  
   bool get isValid {
     final picked = DateTime(year, month, day);
     return picked.day == day && picked.isBefore(DateTime(now.year, now.month, now.day));
   }
-
+  
   @override
   Widget build(BuildContext context) {
     return Dialog(
@@ -41,7 +41,7 @@ class _BirthDatePickerDialogState extends State<BirthDatePickerDialog> {
             begin: AlignmentGeometry.topLeft,
             end: AlignmentGeometry.bottomRight,
             colors: [Color(0xff340B57), Color(0xff1D0630)]
-          )
+          ),
         ),
         child: Padding(
           padding: EdgeInsetsGeometry.all(20),
@@ -71,12 +71,12 @@ class _BirthDatePickerDialogState extends State<BirthDatePickerDialog> {
                 children: [
                   InkWell(
                     onTap: () => Navigator.pop(context),
-                    child: Text("취소", style: TextStyle(color: Colors.white, fontSize: 17, fontFamily: "N", fontWeight: FontWeight.w500),),
+                    child: Text("취소", style: TextStyle(color: Colors.white, fontSize: 17, fontFamily: "N", fontWeight: FontWeight.w600),),
                   ),
                   SizedBox(width: 20,),
                   InkWell(
                     onTap: isValid ? () => Navigator.pop(context, DateTime(year, month, day)) : null,
-                    child: Text("선택", style: TextStyle(color: isValid ? Colors.white : Colors.grey, fontSize: 17, fontFamily: "N", fontWeight: FontWeight.w500),),
+                    child: Text("확인", style: TextStyle(color: isValid ? Colors.white : Colors.grey, fontSize: 17, fontFamily: "N", fontWeight: FontWeight.w600),),
                   )
                 ],
               )
@@ -100,10 +100,9 @@ class _BirthDatePickerDialogState extends State<BirthDatePickerDialog> {
         for(int n = from; n <= to; n++)
           Column(
             children: [
-              Spacer(),
               Text(
-                n < 100 ? "$n".padLeft(2, '0') : "$n",
-                style: TextStyle(color: n == selected ? Colors.white : Colors.grey, fontSize: 22, fontFamily: "N", fontWeight: FontWeight.w600),
+                n > 100 ? "$n".padLeft(2, '0') : "$n",
+                style: TextStyle(color: n == selected ? Colors.white : Colors.grey, fontSize: 22, fontFamily: "N", fontWeight: FontWeight.w800),
               ),
               Spacer(),
               Text("ㅡ", style: TextStyle(color: n == selected ? Colors.white30 : Colors.white),)
